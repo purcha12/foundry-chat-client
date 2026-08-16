@@ -8,11 +8,17 @@ client = OpenAI(
     base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT']}/openai/v1",
     api_key=os.environ["AZURE_OPENAI_API_KEY"]
 )
+while True:
+    user_input = input("You:")
 
-response = client.responses.create(
-    model=os.environ["DEPLOYMENT_NAME"],
-    input="Summarize the key points from our release notes in 3 bullets.",
-    max_output_tokens=300
-)
+    if user_input.lower() == "exit":
+        print("GoodBye!")
+        break
+    response = client.responses.create(
+        model=os.environ["DEPLOYMENT_NAME"],
+        input=user_input,
+        reasoning={"effort": "low"},
+        max_output_tokens=1500
+    )
 
-print(response.output_text)
+    print("AI:", response.output_text)
